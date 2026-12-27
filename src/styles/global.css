@@ -603,11 +603,7 @@ a.card:hover {
 }
 
 /* ===== Hamburger ===== */
-.nav-toggle-input {
-  display: none;
-}
-
-.nav-toggle-label {
+.nav-toggle {
   display: none;
 }
 
@@ -642,16 +638,19 @@ a.card:hover {
     gap: 0.1rem;
   }
 
-  .nav-toggle-label {
+  .nav-toggle {
     display: flex;
     align-items: center;
+    margin-left: auto;
+    background: none;
+    border: none;
     cursor: pointer;
     color: var(--muted);
     font-size: 1.2rem;
     padding: 0.2rem 0.4rem;
   }
 
-  .nav-toggle-label:hover {
+  .nav-toggle:hover {
     color: var(--fg);
   }
 
@@ -659,11 +658,11 @@ a.card:hover {
     display: none;
   }
 
-  .nav-toggle-input:checked~.nav-toggle-label .icon-bars {
+  .nav-toggle[aria-expanded="true"] .icon-bars {
     display: none;
   }
 
-  .nav-toggle-input:checked~.nav-toggle-label .icon-times {
+  .nav-toggle[aria-expanded="true"] .icon-times {
     display: inline;
   }
 
@@ -682,7 +681,8 @@ a.card:hover {
     -webkit-backdrop-filter: blur(12px);
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.25s ease, padding 0.25s ease;
+    visibility: hidden;
+    transition: max-height 0.25s ease, padding 0.25s ease, visibility 0.25s;
   }
 
   .nav-links li a {
@@ -695,12 +695,9 @@ a.card:hover {
     border-bottom: none;
   }
 
-  .nav-toggle-input:checked~.nav-links {
+  .nav-toggle[aria-expanded="true"]~.nav-links {
     max-height: 200px;
+    visibility: visible;
     padding: 0.5rem 1.5rem 1rem;
-  }
-
-  .nav-toggle-label {
-    margin-left: auto;
   }
 }
