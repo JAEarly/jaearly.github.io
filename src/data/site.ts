@@ -1,9 +1,9 @@
 export const site = {
   title: 'Dr Joseph Early',
-  description: 'Innovation Fellow @ No10 | AI and MLEng',
+  description: 'Applied AI and Machine Learning Engineering',
   keywords: 'student,doctoral,developer,personal,ai',
   author: 'Dr Joseph Early',
-  info: ['Innovation Fellow @ No10', 'AI and MLEng'],
+  info: ['Applied AI and Machine Learning Engineering'],
   since: 2019,
   url: 'https://jearly.co.uk',
   googleAnalytics: 'G-PMVL00VVG7',

@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
 interface Props {
   publisher: string;
   date: string;
@@ -10,12 +13,37 @@ interface Props {
 }
 
 const { publisher, date, image, title, desc, url, imagePosition } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/images/*.{png,jpg,jpeg,webp}',
+  { eager: true },
+);
+const src = images[`/src/assets${image}`]?.default;
+if (!src) throw new Error(`Card image not found: src/assets${image}`);
+
+// Serve images close to their displayed size: browsers alias fine detail when
+// shrinking large images. Images wider than the 16:9 frame are cropped at the
+// sides, so they need proportionally more width to fill its height.
+const scale = Math.max(1, src.width / src.height / (16 / 9));
+const widths = [344, 400, 460, 520, 600, 688, 860, 1032, 1360]
+  .map((w) => Math.ceil(w * scale))
+  .filter((w) => w < src.width);
+if (widths.length === 0 || src.width <= 1360 * scale) widths.push(src.width);
+// Mirrors the 1, 2 and 3 column layouts of .card-grid.
+const sizes = [
+  `(max-width: 727px) calc((100vw - 3rem) * ${scale.toFixed(3)})`,
+  `(max-width: 1077px) calc((50vw - 2.125rem) * ${scale.toFixed(3)})`,
+  `${Math.ceil(344 * scale)}px`,
+].join(', ');
 ---
 
 <a class="card" href={url} target="_blank" rel="noopener noreferrer">
-  <img
+  <Image
     class="card-image"
-    src={image}
+    src={src}
+    widths={widths}
+    sizes={sizes}
+    quality={90}
     alt={title}
     loading="lazy"
     decoding="async"

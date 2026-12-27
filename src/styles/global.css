@@ -503,11 +503,6 @@ a.card:hover {
   text-decoration: none;
 }
 
-.pub-title .stretched-link {
-  position: relative;
-  z-index: 0;
-}
-
 .pub-authors {
   font-style: italic;
   font-size: 0.84rem;
