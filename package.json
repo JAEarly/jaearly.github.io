@@ -10,7 +10,6 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.0.0",
-    "@jaearly/site-ui": "github:JAEarly/jaearly-ui#v0.2.1"
+    "astro": "^5.0.0"
   }
 }
